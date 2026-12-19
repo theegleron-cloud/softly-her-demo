@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Softly Her — Order Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fdf6f0;color:#4a3428}
+header{background:linear-gradient(135deg,#f7d9c4,#f3b8a6 55%,#e58e8e);padding:42px 24px;text-align:center}
+header h1{margin:0;font-size:44px;letter-spacing:1px}header p{font-family:Arial,sans-serif;color:#6b4a3a}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.card{background:#fff;border:1px solid #f0ddd0;border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(180,120,90,.12)}
+.card b{font-size:30px;display:block}.card span{font-family:Arial,sans-serif;font-size:13px;color:#9a7460;text-transform:uppercase;letter-spacing:1px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.col h2{font-size:18px;margin:4px 0 12px}.order{background:#fff;border:1px solid #f0ddd0;border-left:5px solid #e58e8e;border-radius:12px;padding:14px;margin-bottom:10px;font-family:Arial,sans-serif;font-size:14px}
+.order b{font-family:Georgia,serif;font-size:16px}.tag{display:inline-block;background:#fdeee6;color:#b45a4a;border-radius:20px;padding:2px 10px;font-size:12px;margin-top:6px}
+button{background:#c96f5a;color:#fff;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;font-family:Arial,sans-serif;margin-top:8px}
+button:hover{background:#b45a4a}.note{font-family:Arial,sans-serif;color:#9a7460;text-align:center;margin-top:28px;font-size:14px}
+</style></head><body>
+<header><h1>Softly Her</h1><p>Stationery order tracker — every order, from packing to posted, in one calm place.</p></header>
+<main>
+<section class="stats">
+<div class="card"><b id="s-new">2</b><span>New orders</span></div>
+<div class="card"><b id="s-pack">2</b><span>Packing today</span></div>
+<div class="card"><b id="s-ship">1</b><span>Ready to post</span></div>
+<div class="card"><b>0</b><span>Forgotten orders</span></div>
+</section>
+<section class="board">
+<div class="col"><h2>New</h2>
+<div class="order"><b>Emma — Planner sticker pack</b><br>Ordered today · gift wrap<br><span class="tag">Thank-you card</span><br><button onclick="move(this)">Start packing</button></div>
+<div class="order"><b>Sofia — Journal + washi set</b><br>Ordered today<br><span class="tag">Free sample</span><br><button onclick="move(this)">Start packing</button></div></div>
+<div class="col"><h2>Packing</h2>
+<div class="order"><b>Lily — Birthday card bundle</b><br>Checklist: cards ✓ envelope ✓ sticker seal<br><span class="tag">Post tomorrow</span><br><button onclick="move(this)">Ready to post</button></div>
+<div class="order"><b>Ava — Study notes kit</b><br>Checklist: tabs ✓ highlighters ✓<br><span class="tag">Post tomorrow</span><br><button onclick="move(this)">Ready to post</button></div></div>
+<div class="col"><h2>Ready to post</h2>
+<div class="order"><b>Mia — Scrapbook paper pack</b><br>Label printed · tracking saved<br><span class="tag">Customer notified</span></div></div>
+<div class="col"><h2>Done</h2>
+<div class="order"><b>Grace — Pen pal letter set</b><br>Delivered · review requested automatically<br><span class="tag">Complete</span></div></div>
+</section>
+<p class="note">Demo prepared for Softly Her. In the full version, new orders arrive here automatically, packing checklists are built in, and customers get a friendly update at every step — no order gets lost in messages.</p>
+</main>
+<script>
+function move(btn){var card=btn.parentElement,col=card.parentElement,next=col.nextElementSibling;
+if(!next)return;next.appendChild(card);
+btn.textContent=next.querySelector('h2').textContent==='Ready to post'?'Mark posted':'Move on';
+if(next.querySelector('h2').textContent==='Done'){btn.remove();}
+document.getElementById('s-new').textContent=document.querySelectorAll('.col')[0].querySelectorAll('.order').length;
+document.getElementById('s-pack').textContent=document.querySelectorAll('.col')[1].querySelectorAll('.order').length;
+document.getElementById('s-ship').textContent=document.querySelectorAll('.col')[2].querySelectorAll('.order').length;}
+</script></body></html>
