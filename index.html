@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Softly Her — Order Tracker</title>
+<title>Softly Her — Sample Order Tracker</title><meta name="description" content="Sample demo order tracker for Softly Her stickers and bookmarks."><meta property="og:title" content="Softly Her — Sample Order Tracker"><meta property="og:description" content="A sample demo. Reply YES to set it up for your real orders.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fdf6f0;color:#4a3428}
 header{background:linear-gradient(135deg,#f7d9c4,#f3b8a6 55%,#e58e8e);padding:42px 24px;text-align:center}
-header h1{margin:0;font-size:44px;letter-spacing:1px}header p{font-family:Arial,sans-serif;color:#6b4a3a}
+header h1{margin:0;font-size:44px;letter-spacing:1px}header p{font-family:Arial,sans-serif;color:#6b4a3a}.sample{display:inline-block;background:#fff;color:#8a4638;border-radius:999px;padding:7px 14px;font-family:Arial;font-weight:700}.cta{background:#4a3428;color:#fff;border-radius:18px;padding:24px;margin:24px 0;font-family:Arial;line-height:1.6}.cta b{font-size:22px}.cta a{color:#ffd9c9;font-weight:700}
 main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
 .card{background:#fff;border:1px solid #f0ddd0;border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(180,120,90,.12)}
@@ -15,32 +15,33 @@ main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
 button{background:#c96f5a;color:#fff;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;font-family:Arial,sans-serif;margin-top:8px}
 button:hover{background:#b45a4a}.note{font-family:Arial,sans-serif;color:#9a7460;text-align:center;margin-top:28px;font-size:14px}
 </style></head><body>
-<header><h1>Softly Her</h1><p>Stationery order tracker — every order, from packing to posted, in one calm place.</p></header>
+<header><span class="sample">SAMPLE DEMO — sample orders only</span><h1>Softly Her</h1><p>Sticker &amp; bookmark order tracker sample — see how packing to posted could look in one calm place.</p></header>
 <main>
 <section class="stats">
 <div class="card"><b id="s-new">2</b><span>New orders</span></div>
 <div class="card"><b id="s-pack">2</b><span>Packing today</span></div>
 <div class="card"><b id="s-ship">1</b><span>Ready to post</span></div>
-<div class="card"><b>0</b><span>Forgotten orders</span></div>
+<div class="card"><b>6</b><span>Sample orders shown</span></div>
 </section>
 <section class="board">
 <div class="col"><h2>New</h2>
 <div class="order"><b>Emma — Planner sticker pack</b><br>Ordered today · gift wrap<br><span class="tag">Thank-you card</span><br><button onclick="move(this)">Start packing</button></div>
 <div class="order"><b>Sofia — Journal + washi set</b><br>Ordered today<br><span class="tag">Free sample</span><br><button onclick="move(this)">Start packing</button></div></div>
 <div class="col"><h2>Packing</h2>
-<div class="order"><b>Lily — Birthday card bundle</b><br>Checklist: cards ✓ envelope ✓ sticker seal<br><span class="tag">Post tomorrow</span><br><button onclick="move(this)">Ready to post</button></div>
-<div class="order"><b>Ava — Study notes kit</b><br>Checklist: tabs ✓ highlighters ✓<br><span class="tag">Post tomorrow</span><br><button onclick="move(this)">Ready to post</button></div></div>
+<div class="order"><b>Lily — Birthday card bundle</b><br>Sample checklist: cards, envelope, sticker seal<br><span class="tag">Post tomorrow</span><br><button onclick="move(this)">Ready to post</button></div>
+<div class="order"><b>Ava — Study notes kit</b><br>Sample checklist: tabs, highlighters<br><span class="tag">Post tomorrow</span><br><button onclick="move(this)">Ready to post</button></div></div>
 <div class="col"><h2>Ready to post</h2>
-<div class="order"><b>Mia — Scrapbook paper pack</b><br>Label printed · tracking saved<br><span class="tag">Customer notified</span></div></div>
+<div class="order"><b>Mia — Scrapbook paper pack</b><br>Label printed · tracking saved<br><span class="tag">Ready for label</span><br><button onclick="move(this)">Mark posted</button></div></div>
 <div class="col"><h2>Done</h2>
-<div class="order"><b>Grace — Pen pal letter set</b><br>Delivered · review requested automatically<br><span class="tag">Complete</span></div></div>
+<div class="order"><b>Grace — Pen pal letter set</b><br>Sample completed order<br><span class="tag">Complete</span></div></div>
 </section>
-<p class="note">Demo prepared for Softly Her. In the full version, new orders arrive here automatically, packing checklists are built in, and customers get a friendly update at every step — no order gets lost in messages.</p>
+<section class="cta"><b>Like this sample?</b><br>Reply <strong>YES</strong> in our chat/email and I will set this up around your real sticker and bookmark orders, in the style you want. This is just a demo with sample data — your real version will use your products and process.<br><br><strong>Price &amp; process:</strong> normally $200–$500. For my first 5 customers, any website or automation workflow is <strong>$20 only</strong>, with a free demo first. Ordering is through Fiverr, and Fiverr holds the payment until you receive the work and are satisfied. After you reply YES, I will confirm the exact scope and send the Fiverr custom offer — no payment before that.</section>
+<p class="note">Sample demo prepared for Softly Her. Features shown are examples to discuss; the final setup depends on how you take orders today.</p>
 </main>
 <script>
 function move(btn){var card=btn.parentElement,col=card.parentElement,next=col.nextElementSibling;
 if(!next)return;next.appendChild(card);
-btn.textContent=next.querySelector('h2').textContent==='Ready to post'?'Mark posted':'Move on';
+var stage=next.querySelector('h2').textContent;btn.textContent=stage==='Packing'?'Ready to post':stage==='Ready to post'?'Mark posted':'Move on';var tag=card.querySelector('.tag');if(tag)tag.textContent=stage==='Packing'?'Packing sample order':stage==='Ready to post'?'Ready for label':'Complete';
 if(next.querySelector('h2').textContent==='Done'){btn.remove();}
 document.getElementById('s-new').textContent=document.querySelectorAll('.col')[0].querySelectorAll('.order').length;
 document.getElementById('s-pack').textContent=document.querySelectorAll('.col')[1].querySelectorAll('.order').length;
